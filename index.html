@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第三課 吃蔬果的好處</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: "DFHKStdKai-B5", "華康香港楷書", "Kaiti HK", "KaiTi", "楷体", "DFKai-SB", "BiauKai", "Noto Serif CJK TC", serif;
+            background: linear-gradient(145deg, #f7f9fc 0%, #e6ecf5 100%);
+            padding: 24px 16px 48px;
+            color: #1a2b3c;
+        }
+        .app {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 12px;
+            color: #0a4b7a;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-shadow: 2px 2px 0 #d0e0f0;
+            font-family: "DFHKStdKai-B5", "華康香港楷書", "Kaiti HK", "KaiTi", "楷体", "DFKai-SB", "BiauKai", "Noto Serif CJK TC", serif;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: white;
+            border: 2px solid #b0c9e0;
+            padding: 12px 28px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #1f4e6f;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            font-family: inherit;
+        }
+        .tab-btn.active {
+            background: #0a4b7a;
+            color: white;
+            border-color: #0a4b7a;
+            box-shadow: 0 8px 16px rgba(10,75,122,0.3);
+        }
+        .tab-btn:hover {
+            background: #d9e6f5;
+            border-color: #6f9fc7;
+        }
+        .tab-btn.active:hover {
+            background: #0e5c8f;
+        }
+        .panel {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+        .panel.active {
+            display: block;
+        }
+        @keyframes fade {
+            from { opacity: 0.5; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+        .word-card {
+            background: white;
+            border-radius: 28px;
+            padding: 18px 18px 22px;
+            box-shadow: 0 12px 24px -8px rgba(0, 40, 80, 0.15);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #d9e5f0;
+            transition: transform 0.1s;
+        }
+        .word-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .word-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0c3b5c;
+            letter-spacing: 1px;
+        }
+        .speaker-btn {
+            background: #e4f0fa;
+            border: none;
+            font-size: 1.6rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            color: #0a4b7a;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .speaker-btn:hover {
+            background: #c1daf0;
+            transform: scale(1.05);
+        }
+        .speaker-btn:active {
+            transform: scale(0.95);
+        }
+        .jyutping {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #6b4f2c;
+            background: #f9f3e7;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .meaning {
+            font-size: 1rem;
+            color: #2d3e4f;
+            margin: 6px 0;
+            line-height: 1.5;
+            background: #f3f8ff;
+            padding: 10px 12px;
+            border-radius: 14px;
+            border-left: 5px solid #7bb3d9;
+        }
+        .example {
+            font-size: 0.98rem;
+            color: #1b4d4d;
+            background: #e6f3e6;
+            padding: 10px 14px;
+            border-radius: 16px;
+            margin: 12px 0 8px;
+            font-style: italic;
+            border-left: 5px solid #5fa85f;
+        }
+        .word-img {
+            width: 100%;
+            height: 110px;
+            background: #d9e3ec;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+            margin-top: 8px;
+            background: #eaf1f9;
+            color: #2c5e7a;
+        }
+        .exercise-box {
+            background: #ffffffea;
+            border-radius: 32px;
+            padding: 28px 24px;
+            margin: 40px 0 20px;
+            box-shadow: 0 12px 28px -6px rgba(0,30,60,0.2);
+            border: 2px dashed #9ab9d4;
+        }
+        .exercise-title {
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            color: #0a4b7a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            background: #f0f6fc;
+            padding: 16px 20px;
+            border-radius: 40px;
+            margin-bottom: 28px;
+            justify-content: center;
+        }
+        .bank-word {
+            background: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e4f72;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border: 1px solid #b8d0e5;
+        }
+        .quiz-item {
+            margin-bottom: 18px;
+            padding: 12px 16px;
+            background: #f9fcff;
+            border-radius: 20px;
+            border: 1px solid #c4d9ec;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        .quiz-sentence {
+            flex: 2 1 260px;
+            font-size: 1.1rem;
+        }
+        .quiz-sentence .blank {
+            font-weight: 700;
+            color: #b13e3e;
+            text-decoration: underline;
+            padding: 0 6px;
+        }
+        .quiz-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .quiz-options label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            border: 1px solid #b8cfe2;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.1s;
+        }
+        .quiz-options label:hover {
+            background: #e0eefa;
+        }
+        .quiz-options input[type="radio"] {
+            accent-color: #0a4b7a;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .feedback-icon {
+            font-size: 1.4rem;
+            margin-left: 6px;
+            min-width: 32px;
+            text-align: center;
+        }
+        .btn-check {
+            background: #0a4b7a;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 6px 0 #063151;
+            transition: all 0.1s;
+            margin-top: 16px;
+            display: inline-block;
+            font-family: inherit;
+        }
+        .btn-check:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #063151;
+        }
+        .btn-check:hover {
+            background: #0e5c8f;
+        }
+        .score-area {
+            font-size: 1.3rem;
+            margin-left: 20px;
+            font-weight: 600;
+            color: #1e6b3b;
+        }
+        .method-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .method-item {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+            border-left: 8px solid #2c7da0;
+        }
+        .method-question {
+            font-size: 1.25rem;
+            margin-bottom: 14px;
+            font-weight: 600;
+            color: #1c3e55;
+        }
+        .method-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 24px;
+        }
+        .method-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #eef4fa;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            border: 1px solid #b8d0e5;
+        }
+        .method-options input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1e6b8f;
+        }
+        .method-feedback {
+            margin-top: 10px;
+            font-weight: 500;
+            min-height: 28px;
+            color: #2e7d32;
+        }
+        .sentence-section {
+            background: #ffffffdb;
+            border-radius: 30px;
+            padding: 24px 28px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+        }
+        .sentence-item {
+            margin-bottom: 24px;
+            border-bottom: 1px dashed #b8cfe0;
+            padding-bottom: 20px;
+        }
+        .sentence-text {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .sentence-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .sentence-options label {
+            background: #e6f0f9;
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: 1px solid #b0c9e0;
+            cursor: pointer;
+            font-size: 1.05rem;
+        }
+        .match-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .match-col {
+            flex: 1 1 200px;
+        }
+        .match-item {
+            background: #f2f8fe;
+            padding: 12px 16px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid #b8d4ec;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .match-item.selected {
+            background: #c8e0f5;
+            border-color: #1e6b8f;
+            box-shadow: 0 0 0 2px #1e6b8f55;
+        }
+        .match-item.matched {
+            background: #d4edda;
+            border-color: #4caf50;
+            opacity: 0.85;
+            cursor: default;
+        }
+        .match-feedback {
+            margin-top: 16px;
+            font-weight: 600;
+        }
+        .reset-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 10px 26px;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-right: 12px;
+            transition: 0.1s;
+            font-family: inherit;
+        }
+        .reset-btn:hover {
+            background: #5a6268;
+        }
+        .wordwall-box {
+            margin: 30px 0 10px;
+            background: #ffffffea;
+            border-radius: 32px;
+            padding: 22px 20px 14px;
+            box-shadow: 0 12px 28px -6px rgba(0,30,60,0.2);
+            border: 2px solid #b8d4ec;
+            text-align: center;
+        }
+        .wordwall-box h3 {
+            font-size: 1.5rem;
+            color: #0a4b7a;
+            margin-bottom: 16px;
+        }
+        .wordwall-box iframe {
+            border-radius: 18px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <h1>第三課 吃蔬果的好處</h1>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="tab1">① 字詞卡</button>
+        <button class="tab-btn" data-tab="tab2">② 說明手法辨析</button>
+        <button class="tab-btn" data-tab="tab3">③ 句式辨析 & 配對</button>
+        <button class="tab-btn" data-tab="tab4">④ 詞語練習</button>
+    </div>
+
+    <!-- 第1頁：只保留字詞卡 -->
+    <div id="tab1" class="panel active">
+        <div class="word-grid" id="wordGrid"></div>
+    </div>
+
+    <!-- 第2頁：說明手法辨析 -->
+    <div id="tab2" class="panel">
+        <div style="margin-bottom: 24px; font-size: 1.2rem; background: #e3f0fa; padding: 18px 26px; border-radius: 50px;">
+            🔍 辨析以下句子運用了哪種說明手法？（比較、引用、列數字、比喻、定義、分類、舉例）
+        </div>
+        <div class="method-list" id="methodList"></div>
+    </div>
+
+    <!-- 第3頁：句式辨析 & 配對 -->
+    <div id="tab3" class="panel">
+        <div class="sentence-section">
+            <h3 style="margin-bottom: 18px; color: #0a4b7a;">📌 第一部分：辨析設問句、反問句、疑問句</h3>
+            <div id="sentenceTypeList"></div>
+        </div>
+        <div class="sentence-section">
+            <h3 style="margin-bottom: 18px; color: #0a4b7a;">🔗 第二部分：設問句配對練習</h3>
+            <p style="margin-bottom: 16px; color: #2c5e7a;">點選左邊的設問句，再點選右邊正確的回答。</p>
+            <div class="match-area" id="matchArea">
+                <div class="match-col" id="matchLeft"></div>
+                <div class="match-col" id="matchRight"></div>
+            </div>
+            <div class="match-feedback" id="matchFeedback"></div>
+            <button class="reset-btn" id="resetMatchBtn">🔄 重新配對</button>
+        </div>
+    </div>
+
+    <!-- 第4頁：詞語練習（供詞選擇 + Wordwall） -->
+    <div id="tab4" class="panel">
+        <div class="exercise-box">
+            <div class="exercise-title">✏️ 供詞選擇練習</div>
+            <div class="word-bank" id="wordBank"></div>
+            <div id="quizContainer"></div>
+            <div style="display: flex; align-items: center; flex-wrap: wrap;">
+                <button class="btn-check" id="checkQuizBtn">✅ 檢查答案</button>
+                <span class="score-area" id="quizScore"></span>
+            </div>
+        </div>
+        <div class="wordwall-box">
+            <h3>🎮 互動練習：詞語配對</h3>
+            <iframe style="max-width:100%" src="https://wordwall.net/embed/58a1eb94e24fc4ff65e4c97fcc0c0da1?themeId=1&templateId=5&fontStackId=0" width="500" height="380" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    const words = [
+        { id: 1, word: "身體", jyutping: "san1 tai2", meaning: "人的全身（body）", example: "多做運動對身體好。", img: "🧘" },
+        { id: 2, word: "健康", jyutping: "gin6 hong1", meaning: "身體狀況良好（health）", example: "我們要注重健康飲食。", img: "🍎" },
+        { id: 3, word: "好處", jyutping: "hou2 cyu3", meaning: "有利的地方（benefit）", example: "早起有很多好處。", img: "🌟" },
+        { id: 4, word: "抵抗", jyutping: "dai2 kong3", meaning: "對抗、抵禦（resist）", example: "運動能抵抗疾病。", img: "🛡️" },
+        { id: 5, word: "強壯", jyutping: "koeng4 zong3", meaning: "體格有力（strong）", example: "舉重令他變得更強壯。", img: "💪" },
+        { id: 6, word: "困難", jyutping: "kwan3 naan4", meaning: "不容易解決（difficulty）", example: "遇到困難要勇敢面對。", img: "🧗" },
+        { id: 7, word: "專心", jyutping: "zyun1 sam1", meaning: "集中注意力（focus）", example: "上課要專心聽講。", img: "📖" },
+        { id: 8, word: "保護", jyutping: "bou2 wu6", meaning: "愛護使不受傷害（protect）", example: "保護環境人人有責。", img: "🌳" },
+        { id: 9, word: "提升", jyutping: "tai4 sing1", meaning: "提高（improve）", example: "閱讀可以提升語文能力。", img: "📈" },
+        { id: 10, word: "研究", jyutping: "jin4 gau3", meaning: "深入探求（research）", example: "科學家研究新藥物。", img: "🔬" },
+        { id: 11, word: "發現", jyutping: "faat3 jin6", meaning: "找到或察覺（discover）", example: "我發現螞蟻會搬食物。", img: "🔍" },
+        { id: 12, word: "精神", jyutping: "zing1 san4", meaning: "活力、意識（spirit）", example: "睡得好，精神自然好。", img: "⚡" }
+    ];
+
+    const quizQuestions = [
+        { id: 1, sentence: "多吃蔬菜水果對____有益。", answer: "健康" },
+        { id: 2, sentence: "他每天跑步，身體十分____。", answer: "強壯" },
+        { id: 3, sentence: "我們要____眼睛，不要長時間看手機。", answer: "保護" },
+        { id: 4, sentence: "科學家努力____，終於找到新方法。", answer: "研究" },
+        { id: 5, sentence: "做完運動後，我覺得____特別好。", answer: "精神" },
+        { id: 6, sentence: "上課時要____，才學得會。", answer: "專心" },
+        { id: 7, sentence: "多閱讀可以____寫作能力。", answer: "提升" },
+        { id: 8, sentence: "他____了天上的彩虹，非常開心。", answer: "發現" },
+        { id: 9, sentence: "運動有助____病菌入侵。", answer: "抵抗" },
+        { id: 10, sentence: "面對____，我們不要輕易放棄。", answer: "困難" },
+        { id: 11, sentence: "多吃蔬果的____很多，能令身體更健康。", answer: "好處" },
+        { id: 12, sentence: "做運動能令我們的____更結實。", answer: "身體" }
+    ];
+    const allWordNames = words.map(w => w.word);
+
+    const methodQuestions = [
+        { id: 1, sentence: "香港的冬天比夏天乾燥得多。", answer: "比較" },
+        { id: 2, sentence: "古人說：「一寸光陰一寸金。」", answer: "引用" },
+        { id: 3, sentence: "地球表面約有71%被水覆蓋。", answer: "列數字" },
+        { id: 4, sentence: "月亮像一個大銀盤掛在天空。", answer: "比喻" },
+        { id: 5, sentence: "「光合作用」是指植物利用陽光製造養分的過程。", answer: "定義" },
+        { id: 6, sentence: "圖書館的書按種類分為小說、科普、歷史、藝術等幾大類。", answer: "分類" },
+        { id: 7, sentence: "許多運動員，例如李麗珊，都為香港爭光。", answer: "舉例" },
+        { id: 8, sentence: "跑步比游泳更能鍛鍊心肺功能。", answer: "比較" },
+        { id: 9, sentence: "「失敗乃成功之母」這句話很有道理。", answer: "引用" },
+        { id: 10, sentence: "這條隧道全長約3.2公里。", answer: "列數字" }
+    ];
+    const methodTypes = ["比較", "引用", "列數字", "比喻", "定義", "分類", "舉例"];
+
+    const sentenceTypeQuestions = [
+        { id: 1, sentence: "你為什麼遲到？", type: "疑問句" },
+        { id: 2, sentence: "難道我們不應該孝順父母嗎？", type: "反問句" },
+        { id: 3, sentence: "什麼是幸福？幸福就是一家人開開心心。", type: "設問句" },
+        { id: 4, sentence: "你喜歡吃蘋果還是橙？", type: "疑問句" },
+        { id: 5, sentence: "這本書難道不值得一看嗎？", type: "反問句" }
+    ];
+
+    const matchPairs = [
+        { left: "誰是我們最尊敬的人？", right: "是我們的老師。" },
+        { left: "為什麼要運動？", right: "因為運動能強身健體。" },
+        { left: "什麼是友誼？", right: "友誼就是互相扶持。" },
+        { left: "我們應該怎樣保護地球？", right: "我們要減少浪費資源。" },
+        { left: "哪個季節最炎熱？", right: "是夏天。" },
+        { left: "吃蔬果有什麼好處？", right: "可以補充維生素，增強抵抗力。" },
+        { left: "誰負責打掃課室？", right: "是值日生負責。" },
+        { left: "為什麼要早睡早起？", right: "因為早睡早起精神好。" }
+    ];
+
+    // 渲染字詞卡
+    const wordGrid = document.getElementById('wordGrid');
+    words.forEach(w => {
+        const card = document.createElement('div');
+        card.className = 'word-card';
+        card.innerHTML = `
+            <div class="word-header">
+                <span class="word-title">${w.word}</span>
+                <button class="speaker-btn" data-word="${w.word}" title="收聽粵語發音">🔊</button>
+            </div>
+            <span class="jyutping">${w.jyutping}</span>
+            <div class="meaning">📘 ${w.meaning}</div>
+            <div class="example">📝 ${w.example}</div>
+            <div class="word-img">${w.img}</div>
+        `;
+        wordGrid.appendChild(card);
+    });
+
+    function speakCantonese(text) {
+        if (!window.speechSynthesis) return;
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-HK';
+        utterance.rate = 0.7;
+        utterance.pitch = 1;
+        const voices = window.speechSynthesis.getVoices();
+        const yueVoice = voices.find(v => v.lang.includes('zh-HK') || v.lang.includes('yue'));
+        if (yueVoice) utterance.voice = yueVoice;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    document.querySelectorAll('.speaker-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakCantonese(btn.dataset.word);
+        });
+    });
+
+    // 供詞選擇練習
+    const wordBank = document.getElementById('wordBank');
+    const shuffledBank = [...allWordNames].sort(() => Math.random() - 0.5);
+    shuffledBank.forEach(w => {
+        const span = document.createElement('span');
+        span.className = 'bank-word';
+        span.textContent = w;
+        wordBank.appendChild(span);
+    });
+
+    const quizContainer = document.getElementById('quizContainer');
+    quizQuestions.forEach((q, idx) => {
+        const item = document.createElement('div');
+        item.className = 'quiz-item';
+        item.dataset.qid = q.id;
+        let options = [q.answer];
+        const otherWords = allWordNames.filter(w => w !== q.answer);
+        const shuffled = otherWords.sort(() => Math.random() - 0.5);
+        for (let i = 0; i < 3; i++) {
+            if (shuffled[i]) options.push(shuffled[i]);
+        }
+        options.sort(() => Math.random() - 0.5);
+        const optionsHtml = options.map(opt => `
+            <label>
+                <input type="radio" name="q${q.id}" value="${opt}"> ${opt}
+            </label>
+        `).join('');
+        item.innerHTML = `
+            <div class="quiz-sentence">${idx+1}. ${q.sentence.replace('____', '<span class="blank">____</span>')}</div>
+            <div class="quiz-options" data-qid="${q.id}">${optionsHtml}</div>
+            <div class="feedback-icon" id="fb-${q.id}"></div>
+        `;
+        quizContainer.appendChild(item);
+    });
+
+    document.getElementById('checkQuizBtn').addEventListener('click', () => {
+        let correct = 0;
+        quizQuestions.forEach(q => {
+            const radios = document.querySelectorAll(`input[name="q${q.id}"]:checked`);
+            const feedback = document.getElementById(`fb-${q.id}`);
+            if (radios.length === 0) {
+                feedback.textContent = '⏳';
+                feedback.style.color = '#b8860b';
+                return;
+            }
+            if (radios[0].value === q.answer) {
+                feedback.textContent = '✅';
+                feedback.style.color = 'green';
+                correct++;
+            } else {
+                feedback.textContent = '❌';
+                feedback.style.color = 'red';
+            }
+        });
+        document.getElementById('quizScore').textContent = `得分: ${correct} / ${quizQuestions.length}`;
+    });
+
+    // 說明手法
+    const methodList = document.getElementById('methodList');
+    const shuffledMethodQuestions = [...methodQuestions].sort(() => Math.random() - 0.5);
+    shuffledMethodQuestions.forEach((q, idx) => {
+        const div = document.createElement('div');
+        div.className = 'method-item';
+        const shuffledTypes = [...methodTypes].sort(() => Math.random() - 0.5);
+        const optionsHtml = shuffledTypes.map(type => `
+            <label>
+                <input type="radio" name="method${q.id}" value="${type}"> ${type}
+            </label>
+        `).join('');
+        div.innerHTML = `
+            <div class="method-question">${idx+1}. 「${q.sentence}」</div>
+            <div class="method-options">${optionsHtml}</div>
+            <div class="method-feedback" id="method-fb-${q.id}"></div>
+        `;
+        methodList.appendChild(div);
+    });
+
+    methodQuestions.forEach(q => {
+        document.querySelectorAll(`input[name="method${q.id}"]`).forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const fb = document.getElementById(`method-fb-${q.id}`);
+                if (e.target.value === q.answer) {
+                    fb.textContent = '✅ 正確！';
+                    fb.style.color = '#1e7e34';
+                } else {
+                    fb.textContent = '❌ 不正確，再想想。';
+                    fb.style.color = '#b13e3e';
+                }
+            });
+        });
+    });
+
+    // 句式辨析
+    const sentenceTypeList = document.getElementById('sentenceTypeList');
+    const sentenceTypes = ["設問句", "反問句", "疑問句"];
+    sentenceTypeQuestions.forEach((q, idx) => {
+        const div = document.createElement('div');
+        div.className = 'sentence-item';
+        const optionsHtml = sentenceTypes.map(type => `
+            <label>
+                <input type="radio" name="sentenceType${q.id}" value="${type}"> ${type}
+            </label>
+        `).join('');
+        div.innerHTML = `
+            <div class="sentence-text">${idx+1}. 「${q.sentence}」</div>
+            <div class="sentence-options">${optionsHtml}</div>
+            <div class="method-feedback" id="sent-fb-${q.id}"></div>
+        `;
+        sentenceTypeList.appendChild(div);
+    });
+
+    sentenceTypeQuestions.forEach(q => {
+        document.querySelectorAll(`input[name="sentenceType${q.id}"]`).forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const fb = document.getElementById(`sent-fb-${q.id}`);
+                if (e.target.value === q.type) {
+                    fb.textContent = '✅ 正確！';
+                    fb.style.color = '#1e7e34';
+                } else {
+                    fb.textContent = '❌ 再試試看。';
+                    fb.style.color = '#b13e3e';
+                }
+            });
+        });
+    });
+
+    // 設問句配對
+    const matchLeft = document.getElementById('matchLeft');
+    const matchRight = document.getElementById('matchRight');
+    const matchFeedback = document.getElementById('matchFeedback');
+
+    let selectedLeft = null;
+    let matchedPairs = 0;
+
+    function shuffleArray(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function renderMatching() {
+        matchLeft.innerHTML = '';
+        matchRight.innerHTML = '';
+        selectedLeft = null;
+        matchedPairs = 0;
+        matchFeedback.textContent = '';
+
+        const leftItems = shuffleArray(matchPairs.map((pair, idx) => ({ left: pair.left, leftId: idx })));
+        leftItems.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'match-item';
+            div.dataset.leftId = item.leftId;
+            div.dataset.text = item.left;
+            div.textContent = item.left;
+            div.addEventListener('click', () => {
+                if (div.classList.contains('matched')) return;
+                document.querySelectorAll('#matchLeft .match-item').forEach(el => el.classList.remove('selected'));
+                div.classList.add('selected');
+                selectedLeft = div;
+            });
+            matchLeft.appendChild(div);
+        });
+
+        const rightItems = shuffleArray(matchPairs.map((pair, idx) => ({ right: pair.right, correctLeft: idx })));
+        rightItems.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'match-item';
+            div.dataset.answer = item.right;
+            div.dataset.correctLeft = item.correctLeft;
+            div.textContent = item.right;
+            div.addEventListener('click', function() {
+                if (this.classList.contains('matched') || !selectedLeft) return;
+                const leftId = parseInt(selectedLeft.dataset.leftId);
+                const correctLeft = parseInt(this.dataset.correctLeft);
+                if (leftId === correctLeft) {
+                    selectedLeft.classList.remove('selected');
+                    selectedLeft.classList.add('matched');
+                    this.classList.add('matched');
+                    selectedLeft = null;
+                    matchedPairs++;
+                    matchFeedback.textContent = `✅ 配對正確！已完成 ${matchedPairs} / ${matchPairs.length}`;
+                    matchFeedback.style.color = '#1e7e34';
+                    if (matchedPairs === matchPairs.length) {
+                        matchFeedback.textContent = '🎉 全部配對成功！';
+                    }
+                } else {
+                    matchFeedback.textContent = '❌ 配對不正確，再試試。';
+                    matchFeedback.style.color = '#b13e3e';
+                    selectedLeft.classList.remove('selected');
+                    selectedLeft = null;
+                }
+            });
+            matchRight.appendChild(div);
+        });
+    }
+
+    renderMatching();
+    document.getElementById('resetMatchBtn').addEventListener('click', renderMatching);
+
+    // 分頁切換
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabs.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            panels.forEach(p => p.classList.remove('active'));
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+    });
+
+    if (window.speechSynthesis) window.speechSynthesis.getVoices();
+</script>
+</body>
+</html>
